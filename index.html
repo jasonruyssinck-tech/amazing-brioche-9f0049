@@ -6,151 +6,125 @@
   <title>JSN Services | Luchtfotografie & Klusjesdienst Oudenaarde</title>
   <style>
     :root {
-      --navy-dark: #070d19;
-      --navy: #0f172a;
-      --gold: #eab308;
-      --gold-light: #fef9c3;
-      --gold-border: #fde047;
-      --bg-light: #f8fafc;
+      --primary: #0f172a;
+      --accent: #f59e0b;
+      --light: #f8fafc;
       --text: #334155;
-      --border: #e2e8f0;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-    html { scroll-behavior: smooth; }
-    body { color: var(--text); line-height: 1.6; background: #ffffff; }
-
-    /* Navigatiebalk in stijl van het logo */
-    header { background: var(--navy-dark); color: #fff; padding: 0.9rem 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; border-bottom: 2px solid var(--gold); }
-    .brand { font-size: 1.35rem; font-weight: 800; letter-spacing: 1px; color: #fff; text-decoration: none; }
-    .brand span { color: var(--gold); }
-    nav a { color: #e2e8f0; text-decoration: none; margin-left: 1.5rem; font-weight: 600; font-size: 0.95rem; transition: 0.2s; }
-    nav a:hover { color: var(--gold); }
-
-    /* Hero-sectie waarin jouw brede logo centraal schittert */
-    .hero { background: radial-gradient(circle at center, #131f38 0%, var(--navy-dark) 100%); color: #fff; text-align: center; padding: 3.5rem 5% 4.5rem; border-bottom: 3px solid var(--gold); }
-    .hero-logo { max-width: 620px; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 12px 35px rgba(0,0,0,0.6); border: 1px solid rgba(234, 179, 8, 0.35); margin: 0 auto 2rem; display: block; }
-    .hero h1 { font-size: 2rem; margin-bottom: 0.8rem; color: #ffffff; font-weight: 700; }
-    .hero p { font-size: 1.1rem; max-width: 680px; margin: 0 auto 2rem; color: #cbd5e1; }
-    .btn-gold { display: inline-block; background: linear-gradient(135deg, #facc15 0%, #ca8a04 100%); color: #070d19; padding: 0.95rem 2rem; border-radius: 8px; font-weight: 800; text-decoration: none; letter-spacing: 0.3px; box-shadow: 0 4px 15px rgba(234, 179, 8, 0.35); transition: 0.2s; }
-    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(234, 179, 8, 0.5); }
-
-    /* Lichte, frisse secties voor optimale leesbaarheid */
+    body { color: var(--text); line-height: 1.6; background: #fff; }
+    header { background: var(--primary); color: #fff; padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+    .logo { font-size: 1.4rem; font-weight: 800; letter-spacing: 0.5px; }
+    .logo span { color: var(--accent); }
+    nav a { color: #fff; text-decoration: none; margin-left: 1.5rem; font-weight: 500; font-size: 0.95rem; }
+    .hero { background: linear-gradient(rgba(15, 23, 42, 0.78), rgba(15, 23, 42, 0.78)), url('https://unsplash.com') center/cover; color: #fff; text-align: center; padding: 6rem 5%; }
+    .hero h1 { font-size: 2.5rem; margin-bottom: 1rem; }
+    .hero p { font-size: 1.15rem; max-width: 680px; margin: 0 auto 2rem; color: #e2e8f0; }
+    .btn { display: inline-block; background: var(--accent); color: var(--primary); padding: 0.85rem 1.8rem; border-radius: 6px; font-weight: 700; text-decoration: none; transition: 0.2s; }
+    .btn:hover { background: #d97706; color: #fff; }
     section { padding: 4.5rem 5%; max-width: 1100px; margin: auto; }
-    h2 { text-align: center; font-size: 2rem; color: var(--navy); margin-bottom: 0.4rem; }
-    .gold-line { width: 60px; height: 4px; background: var(--gold); margin: 0 auto 1rem; border-radius: 2px; }
-    .subtitle { text-align: center; color: #64748b; margin-bottom: 3rem; font-size: 1.05rem; }
-    
+    h2 { text-align: center; font-size: 2rem; color: var(--primary); margin-bottom: 0.5rem; }
+    .subtitle { text-align: center; color: #64748b; margin-bottom: 3rem; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
-
-    .card { background: #ffffff; border: 1px solid var(--border); border-top: 4px solid var(--gold); border-radius: 12px; padding: 2rem; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05); }
-    .card h3 { color: var(--navy); margin-bottom: 1.2rem; font-size: 1.35rem; display: flex; align-items: center; gap: 0.5rem; }
+    .card { background: var(--light); border: 1px solid #e2e8f0; border-radius: 10px; padding: 2rem; }
+    .card h3 { color: var(--primary); margin-bottom: 1rem; font-size: 1.35rem; }
     .card ul { list-style: none; }
-    .card ul li { margin-bottom: 0.75rem; padding-left: 1.5rem; position: relative; }
-    .card ul li::before { content: "✓"; color: #ca8a04; font-weight: 900; position: absolute; left: 0; }
-
-    /* Portfolio / Realisaties */
-    .portfolio-item { background: #ffffff; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(15, 23, 42, 0.05); }
-    .portfolio-item img { width: 100%; height: 220px; object-fit: cover; display: block; background: #e2e8f0; }
-    .portfolio-caption { padding: 1rem; font-size: 0.95rem; font-weight: 700; color: var(--navy); text-align: center; border-top: 2px solid var(--gold); }
-
-    /* Prijskaarten */
-    .price-section { background: var(--bg-light); max-width: 100%; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .price-card { background: #ffffff; border: 2px solid var(--border); border-radius: 12px; padding: 2.2rem 1.8rem; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
-    .price-card.featured { border-color: var(--gold); background: #fffbeb; position: relative; }
-    .badge { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: var(--navy); color: var(--gold); font-size: 0.75rem; font-weight: 800; padding: 0.25rem 0.9rem; border-radius: 20px; letter-spacing: 0.5px; text-transform: uppercase; }
-    .price { font-size: 2.3rem; font-weight: 800; color: var(--navy); margin: 1rem 0; }
-    .price span { font-size: 0.95rem; font-weight: 500; color: #64748b; }
-    .price-card p { color: #475569; line-height: 1.8; }
-
-    /* Contactblok */
-    .contact-box { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%); color: #fff; border: 2px solid var(--gold); border-radius: 14px; padding: 3rem 2rem; text-align: center; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.15); }
+    .card ul li { margin-bottom: 0.6rem; padding-left: 1.4rem; position: relative; }
+    .card ul li::before { content: "✓"; color: var(--accent); font-weight: bold; position: absolute; left: 0; }
+    .price-card { background: #fff; border: 2px solid #e2e8f0; border-radius: 10px; padding: 2rem; text-align: center; }
+    .price-card.featured { border-color: var(--accent); transform: scale(1.02); }
+    .price { font-size: 2.2rem; font-weight: 800; color: var(--primary); margin: 1rem 0; }
+    .price span { font-size: 0.9rem; font-weight: 400; color: #64748b; }
+    .contact-box { background: var(--primary); color: #fff; border-radius: 12px; padding: 3rem 2rem; text-align: center; }
     .contact-box h2 { color: #fff; }
-    .contact-links { margin-top: 1.8rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
-    .contact-links a { background: rgba(255,255,255,0.08); color: #fff; padding: 0.9rem 1.5rem; border-radius: 8px; text-decoration: none; border: 1px solid rgba(234, 179, 8, 0.5); font-weight: 600; transition: 0.2s; }
-    .contact-links a:hover { background: var(--gold); color: var(--navy-dark); }
-
-    footer { background: var(--navy-dark); color: #94a3b8; text-align: center; padding: 2rem 5%; font-size: 0.85rem; }
-    @media (max-width: 650px) { .hero h1 { font-size: 1.65rem; } nav { display: none; } }
+    .contact-links { margin-top: 1.5rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+    .contact-links a { background: #1e293b; color: #fff; padding: 0.8rem 1.4rem; border-radius: 6px; text-decoration: none; border: 1px solid #334155; }
+    footer { background: #090d16; color: #94a3b8; text-align: center; padding: 2rem 5%; font-size: 0.85rem; }
+    @media (max-width: 600px) { .hero h1 { font-size: 1.9rem; } nav { display: none; } }
   </style>
 </head>
 <body>
 
   <header>
-    <a href="#" class="brand">JSN <span>SERVICES</span></a>
+    <div class="logo">JSN <span>SERVICES</span></div>
     <nav>
       <a href="#diensten">Diensten</a>
-      <a href="#portfolio">Realisaties</a>
       <a href="#tarieven">Tarieven</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
 
   <div class="hero">
-    <!-- Jouw logo centraal bovenaan -->
-    <img id="cms-logo" src="logo.png" alt="JSN Services - Luchtfotografie & Klusjesdienst Oudenaarde" class="hero-logo">
-    <h1 id="cms-hoofdtitel">Een scherpe blik vanuit de lucht. Een helpende hand aan huis.</h1>
-    <p id="cms-subtitel">Professionele 4K-luchtfotografie, veilige dakinspecties en betrouwbare kleine klussen in regio Oudenaarde en de Vlaamse Ardennen.</p>
-    <a href="#contact" class="btn-gold">Vraag een vrijblijvende offerte</a>
+    <h1>Luchtfotografie & Klusjesdienst in de Vlaamse Ardennen</h1>
+    <p>Haarscherpe 4K-dronebeelden, veilige dakinspecties en betrouwbaar kluswerk in en rond uw woning of bedrijf. Eén lokaal aanspreekpunt in regio Oudenaarde.</p>
+    <a href="#contact" class="btn">Vraag een vrijblijvende offerte</a>
   </div>
 
   <section id="diensten">
     <h2>Onze Diensten</h2>
-    <div class="gold-line"></div>
-    <p class="subtitle">Eén lokaal aanspreekpunt voor particulieren, vastgoedmakelaars en bedrijven</p>
+    <p class="subtitle">Twee vakgebieden slim gecombineerd voor particulieren, makelaars en bedrijven</p>
     <div class="grid-2">
       <div class="card">
         <h3>🚁 Luchtfotografie & Drone-inspecties</h3>
         <ul>
-          <li><strong>Vastgoed & Woningverkoop:</strong> Unieke 4K-luchtbeelden die uw woning of bouwgrond extra laten opvallen.</li>
-          <li><strong>Dakinspecties & Zonnepanelen:</strong> Snel en veilig zicht op losse pannen, lekkages of mos zonder dure stellingen.</li>
-          <li><strong>Werfopvolging & Bedrijven:</strong> Overzichtelijke luchtfoto's en promovideo's van uw projecten.</li>
-          <li><strong>100% Wettelijk & Verzekerd:</strong> Geregistreerd DGLV drone-exploitant met commerciële BA-verzekering.</li>
+          <li><strong>Vastgoed & Woningverkoop:</strong> Unieke luchtbeelden die uw pand extra doen opvallen.</li>
+          <li><strong>Dakinspecties & Zonnepanelen:</strong> Snel zicht op schade of mos zonder dure stellingen.</li>
+          <li><strong>Werfopvolging & Bedrijven:</strong> Overzichtelijke foto's en 4K-promovideo's van uw projecten.</li>
+          <li><strong>Volledig wettelijk in orde:</strong> Geregistreerd DGLV drone-exploitant en verzekerd.</li>
         </ul>
       </div>
       <div class="card">
-        <h3>🛠️ Kleine Klussen & Onderhoud</h3>
+        <h3>🛠️ Klusjes & Onderhoud</h3>
         <ul>
-          <li><strong>Dakgoten & Buitenonderhoud:</strong> Reinigen van dakgoten en ontmossen van opritten, paden of terrassen.</li>
-          <li><strong>Herstellingen & Montage:</strong> Meubels monteren, verlichting of gordijnrails ophangen en kleine opfriswerken.</li>
-          <li><strong>Klein Tuinonderhoud:</strong> Hagen scheren, gras maaien en tuin netjes maken voor verkoop of verhuur.</li>
-          <li><strong>Snel & Vakkundig:</strong> Geen maandenlange wachttijden voor kleine klussen in en rond het huis.</li>
+          <li><strong>Dakgoten & Buitenonderhoud:</strong> Reinigen van dakgoten en ontmossen van opritten of terrassen.</li>
+          <li><strong>Kleine Herstellingen & Montage:</strong> Meubels monteren, verlichting ophangen en opfriswerken.</li>
+          <li><strong>Klein Tuinonderhoud:</strong> Hagen scheren, gras maaien en tuin opruimen voor verkoop of verhuur.</li>
+          <li><strong>Snel & Flexibel:</strong> Geen maandenlange wachttijden voor kleine klussen.</li>
         </ul>
       </div>
     </div>
   </section>
 
-  <section id="portfolio">
-    <h2>Recente Realisaties</h2>
-    <div class="gold-line"></div>
-    <p class="subtitle">Een greep uit onze luchtbeelden en uitgevoerde werken in de streek</p>
-    <div class="grid-3">
-      <div class="portfolio-item">
-        <img id="cms-foto1" src="foto1.jpg" alt="Vastgoedfotografie vanuit de lucht">
-        <div class="portfolio-caption" id="cms-foto1-tekst">Vastgoedfotografie vanuit de lucht</div>
-      </div>
-      <div class="portfolio-item">
-        <img id="cms-foto2" src="foto2.jpg" alt="Dakinspectie met drone">
-        <div class="portfolio-caption" id="cms-foto2-tekst">Dakinspectie & zonnepanelen</div>
-      </div>
-      <div class="portfolio-item">
-        <img id="cms-foto3" src="foto3.jpg" alt="Onderhoud en klusjesdienst">
-        <div class="portfolio-caption" id="cms-foto3-tekst">Reinigen dakgoten & buitenonderhoud</div>
+  <section id="tarieven" style="background: #f8fafc; max-width: 100%; padding-left: 5%; padding-right: 5%;">
+    <div style="max-width: 1100px; margin: auto;">
+      <h2>Richtprijzen</h2>
+      <p class="subtitle">Transparante pakketten zonder verrassingen (vrijgesteld van btw)</p>
+      <div class="grid-3">
+        <div class="price-card">
+          <h3>Drone Basis</h3>
+          <div class="price">€ 150 <span>/ opdracht</span></div>
+          <p>Tot 30 min. op locatie<br>10 bewerkte HR-luchtfoto's<br>Oplevering binnen 48 uur<br>Ideaal voor vastgoed & dakinspectie</p>
+        </div>
+        <div class="price-card featured">
+          <h3>Drone Foto + Video</h3>
+          <div class="price">€ 250 <span>/ opdracht</span></div>
+          <p>Tot 1 uur op locatie<br>15 bewerkte HR-luchtfoto's<br>Gemonteerde 4K-video (60 sec.)<br>Ideaal voor bedrijven & projecten</p>
+        </div>
+        <div class="price-card">
+          <h3>Klusjesdienst</h3>
+          <div class="price">€ 45 <span>/ uur</span></div>
+          <p>Inclusief eigen standaardgereedschap<br>Eerste 25 km rond Oudenaarde gratis<br>Mogelijkheid tot vaste prijsafspraak<br>Combinatie met drone-inspectie mogelijk</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="tarieven" class="price-section">
-    <div style="max-width: 1100px; margin: auto;">
-      <h2>Transparante Richtprijzen</h2>
-      <div class="gold-line"></div>
-      <p class="subtitle">Duidelijke pakketten zonder verrassingen (vrijgesteld van btw)</p>
-      <div class="grid-3">
-        <div class="price-card">
-          <h3>Drone Basis</h3>
-          <div class="price"><span id="cms-prijs-basis" style="font-size:2.3rem;font-weight:800;color:#0f172a;">€ 150</span> <span>/ opdracht</span></div>
-          <p>Tot 30 min. vliegtijd op locatie<br>10 bewerkte HR-luchtfoto's<br>Digitale oplevering binnen 48 uur<br>Ideaal voor vastgoed & dakinspectie</p>
-        </div>
-        <div class="price-card featured">
-          <div class="badge">Meest gekozen</div>
-          <h3>Drone Foto + Video</h3>
+  <section id="contact">
+    <div class="contact-box">
+      <h2>Klaar om samen te werken?</h2>
+      <p style="margin-top: 0.5rem; color: #cbd5e1;">Stuur een berichtje of bel vrijblijvend voor meer info of een prijsvoorstel op maat.</p>
+      <div class="contact-links">
+        <a href="tel:+32400000000">📞 Bel: 04XX XX XX XX</a>
+        <a href="https://wa.me">💬 Stuur WhatsApp</a>
+        <a href="mailto:info@jsnservices.be">✉️ info@jsnservices.be</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 JSN Services – Jason | Regio Oudenaarde & Vlaamse Ardennen | Ondernemingsnummer: BE 0XXX.XXX.XXX | Bijzondere vrijstellingsregeling kleine ondernemingen</p>
+  </footer>
+
+</body>
+</html>
