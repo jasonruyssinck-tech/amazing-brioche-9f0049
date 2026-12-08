@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JSN Services – Luchtfotografie, drone-inspecties, klusjes en onderhoud in Oudenaarde en de Vlaamse Ardennen.">
+  <meta name="theme-color" content="#0f172a">
+  <title>JSN Services | Luchtfotografie & Klusjesdienst</title>
+  <style>
+    :root {
+      --navy:#0f172a; --navy-2:#17243b; --gold:#f5a623; --gold-dark:#d88908;
+      --ink:#1e293b; --muted:#64748b; --light:#f5f7fb; --white:#fff;
+      --line:#e2e8f0; --shadow:0 18px 45px rgba(15,23,42,.10);
+      --radius:18px; --max:1160px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:88px}
+    body{margin:0;font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);line-height:1.65;background:#fff}
+    a{color:inherit}
+    .wrap{width:min(var(--max),calc(100% - 40px));margin-inline:auto}
+    .topbar{background:#090f1d;color:#cbd5e1;font-size:.86rem;padding:8px 0}
+    .topbar .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+    header{position:sticky;top:0;z-index:20;background:rgba(15,23,42,.97);backdrop-filter:blur(12px);color:#fff;box-shadow:0 5px 22px rgba(0,0,0,.13)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{text-decoration:none;font-size:1.45rem;font-weight:900;letter-spacing:.04em;white-space:nowrap}
+    .brand span{color:var(--gold)}
+    .navlinks{display:flex;align-items:center;gap:27px}
+    .navlinks a{text-decoration:none;font-size:.94rem;font-weight:650;color:#e2e8f0;transition:.2s}
+    .navlinks a:hover{color:var(--gold)}
+    .nav-cta{background:var(--gold);color:var(--navy)!important;padding:10px 16px;border-radius:9px}
+    .menu-btn{display:none;border:1px solid #475569;background:transparent;color:#fff;border-radius:9px;padding:8px 11px;font-size:1.2rem}
+    .hero{position:relative;isolation:isolate;overflow:hidden;color:#fff;min-height:610px;display:grid;align-items:center;background:
+      linear-gradient(90deg,rgba(8,15,29,.92) 0%,rgba(8,15,29,.76) 53%,rgba(8,15,29,.28) 100%),
+      url("https://images.unsplash.com/photo-1473968512647-3e447244af8f?auto=format&fit=crop&w=2000&q=85") center 48%/cover no-repeat}
+    .hero:after{content:"";position:absolute;inset:auto 0 0;height:110px;background:linear-gradient(transparent,rgba(8,15,29,.22));z-index:-1}
+    .hero-content{max-width:760px;padding:90px 0}
+    .hero-logo{display:block;width:min(285px,72vw);height:auto;object-fit:contain;margin:0 0 22px;border-radius:12px;box-shadow:0 12px 35px rgba(0,0,0,.18)}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:#ffd27a;text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;font-weight:800}
+    .eyebrow:before{content:"";width:28px;height:2px;background:var(--gold)}
+    h1{font-size:clamp(2.5rem,5.3vw,4.7rem);line-height:1.06;letter-spacing:-.045em;margin:19px 0 20px}
+    .hero p{max-width:650px;font-size:1.12rem;color:#e2e8f0;margin:0 0 30px}
+    .actions{display:flex;gap:13px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 20px;border-radius:9px;text-decoration:none;font-weight:800;border:2px solid transparent;transition:transform .2s,background .2s}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{background:var(--gold);color:var(--navy)}
+    .btn-primary:hover{background:#ffc04d}
+    .btn-ghost{border-color:rgba(255,255,255,.7);color:#fff}
+    .btn-ghost:hover{background:#fff;color:var(--navy)}
+    .trust-row{display:flex;gap:22px;flex-wrap:wrap;margin-top:42px;color:#e2e8f0;font-size:.9rem}
+    .trust-row span:before{content:"✓";color:var(--gold);font-weight:900;margin-right:8px}
+    section{padding:88px 0}
+    .section-head{text-align:center;max-width:720px;margin:0 auto 44px}
+    .kicker{color:var(--gold-dark);font-weight:850;text-transform:uppercase;letter-spacing:.13em;font-size:.76rem}
+    h2{color:var(--navy);font-size:clamp(2rem,3.3vw,2.8rem);line-height:1.15;letter-spacing:-.035em;margin:10px 0 13px}
+    .section-head p{color:var(--muted);margin:0}
+    .services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+    .service-card{border:1px solid var(--line);border-radius:var(--radius);padding:32px;background:#fff;box-shadow:var(--shadow)}
+    .service-icon{width:54px;height:54px;border-radius:15px;display:grid;place-items:center;background:#fff4df;color:#a96400;font-size:1.65rem;margin-bottom:20px}
+    h3{color:var(--navy);font-size:1.35rem;line-height:1.25;margin:0 0 12px}
+    .service-card p{color:var(--muted);margin:0}
+    .checklist{list-style:none;padding:0;margin:18px 0 0}
+    .checklist li{position:relative;padding:8px 0 8px 27px;border-top:1px solid #f1f5f9}
+    .checklist li:before{content:"✓";position:absolute;left:0;color:var(--gold-dark);font-weight:900}
+    .soft{background:var(--light)}
+    .price-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+    .price-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:0 10px 30px rgba(15,23,42,.05)}
+    .price-card.featured{border:2px solid var(--gold);position:relative}
+    .tag{display:inline-block;background:#fff2d6;color:#885100;font-size:.72rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:30px;margin-bottom:15px}
+    .price{font-size:1.9rem;font-weight:900;color:var(--navy);margin:18px 0 4px}
+    .price-note{font-size:.88rem;color:var(--muted);margin-bottom:20px}
+    .price-card ul{padding:0;list-style:none;margin:0 0 22px}
+    .price-card li{padding:7px 0;border-bottom:1px solid #f1f5f9;font-size:.94rem}
+    .price-card .btn{width:100%}
+    .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:54px;align-items:center}
+    .about-visual{min-height:390px;border-radius:22px;background:
+      linear-gradient(0deg,rgba(15,23,42,.12),rgba(15,23,42,.04)),
+      url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85") center/cover;box-shadow:var(--shadow)}
+    .about-copy p{color:var(--muted)}
+    .about-points{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:25px}
+    .point{padding:14px;border:1px solid var(--line);border-radius:12px;font-weight:750;color:var(--navy);background:#fff}
+    .point small{display:block;color:var(--muted);font-weight:500;margin-top:3px}
+    .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+    .gallery-tile{min-height:210px;border-radius:15px;overflow:hidden;position:relative;background:#dbe3ee}
+    .gallery-tile img{width:100%;height:100%;min-height:210px;object-fit:cover;display:block;transition:transform .4s}
+    .gallery-tile:hover img{transform:scale(1.05)}
+    .gallery-tile span{position:absolute;bottom:0;left:0;right:0;padding:34px 16px 13px;color:white;font-weight:800;background:linear-gradient(transparent,rgba(0,0,0,.7))}
+    .contact{background:var(--navy);color:#fff}
+    .contact h2{color:#fff}
+    .contact .section-head p{color:#cbd5e1}
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch}
+    .contact-panel{background:#fff;color:var(--ink);border-radius:18px;padding:30px}
+    .contact-panel h3{margin-bottom:20px}
+    label{display:block;font-weight:700;font-size:.9rem;margin:0 0 6px}
+    input,textarea,select{width:100%;font:inherit;padding:12px 13px;margin:0 0 15px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:var(--ink)}
+    textarea{min-height:125px;resize:vertical}
+    input:focus,textarea:focus,select:focus{outline:3px solid rgba(245,166,35,.22);border-color:var(--gold-dark)}
+    .contact-info{padding:22px 10px}
+    .contact-info h3{color:#ffd27a}
+    .contact-info p{color:#cbd5e1;margin:0 0 18px}
+    .contact-info a{color:#fff;text-decoration:none}
+    .contact-info a:hover{color:var(--gold)}
+    .info-item{display:flex;gap:13px;margin:21px 0;align-items:flex-start}
+    .info-icon{color:var(--gold);font-size:1.25rem}
+    .form-note{font-size:.82rem;color:var(--muted);margin:8px 0 0}
+    footer{background:#080d18;color:#94a3b8;padding:26px 0;font-size:.88rem}
+    footer .wrap{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    footer strong{color:#fff}
+    .notice{font-size:.82rem;color:#94a3b8;margin-top:16px}
+    @media(max-width:850px){
+      .navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:var(--navy);padding:18px 22px 24px;flex-direction:column;align-items:stretch;gap:14px}
+      .navlinks.open{display:flex}.navlinks a{padding:7px 0}.nav-cta{text-align:center}
+      .menu-btn{display:block}.hero{min-height:570px;background-position:58% center}
+      .services,.contact-grid{grid-template-columns:1fr}.price-grid{grid-template-columns:1fr}
+      .price-card.featured{transform:none}.about-grid{grid-template-columns:1fr;gap:30px}
+      .about-visual{min-height:290px}.gallery-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(max-width:520px){
+      .wrap{width:min(var(--max),calc(100% - 30px))}.topbar .wrap{justify-content:center;text-align:center}
+      .hero-content{padding:72px 0}.hero p{font-size:1rem}.trust-row{gap:10px;display:grid}
+      section{padding:68px 0}.service-card,.price-card,.contact-panel{padding:23px}
+      .gallery-grid{grid-template-columns:1fr}.gallery-tile,.gallery-tile img{min-height:230px}
+      .about-points{grid-template-columns:1fr 1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar"><div class="wrap"><span>Actief in Oudenaarde en de Vlaamse Ardennen</span><span>Persoonlijke service · Vrijblijvende offerte</span></div></div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="JSN Services startpagina">JSN <span>SERVICES</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu openen" aria-expanded="false">☰</button>
+      <nav class="navlinks" id="navLinks" aria-label="Hoofdnavigatie">
+        <a href="#diensten">Diensten</a><a href="#tarieven">Tarieven</a><a href="#over">Over Jason</a><a href="#realisaties">Impressie</a><a class="nav-cta" href="#contact">Offerte aanvragen</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap"><div class="hero-content">
+        <img class="hero-logo" src="jsn-services-logo.png" alt="JSN Services logo" width="300" height="200">
+        <span class="eyebrow">JSN Services · Oudenaarde</span>
+        <h1>Een frisse kijk van bovenaf. Een helpende hand dichtbij.</h1>
+        <p>Van indrukwekkende dronebeelden en visuele inspecties tot kleine klus- en onderhoudswerken. Eén aanspreekpunt voor een correcte en persoonlijke service in de Vlaamse Ardennen.</p>
+        <div class="actions"><a class="btn btn-primary" href="#contact">Vraag een vrijblijvende offerte <span>→</span></a><a class="btn btn-ghost" href="#diensten">Ontdek de diensten</a></div>
+        <div class="trust-row"><span>Persoonlijke aanpak</span><span>Lokale service</span><span>Offerte op maat</span></div>
+      </div></div>
+    </section>
+
+    <section id="diensten">
+      <div class="wrap">
+        <div class="section-head"><span class="kicker">Wat kan ik voor je doen?</span><h2>Diensten op maat</h2><p>Voor particulieren, vastgoedmakelaars, syndici, aannemers en lokale ondernemingen in Oudenaarde en omgeving.</p></div>
+        <div class="services">
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">🚁</div>
+            <h3>Luchtfotografie & drone-inspecties</h3>
+            <p>Breng je eigendom, project of terrein vanuit een uniek perspectief in beeld. Ideaal voor presentatie, opvolging en een eerste visuele controle.</p>
+            <ul class="checklist">
+              <li><strong>Vastgoed:</strong> luchtfoto's en video's voor woningen, terreinen en bedrijfspanden.</li>
+              <li><strong>Dak en zonnepanelen:</strong> visuele inspectie van moeilijk bereikbare plaatsen.</li>
+              <li><strong>Werfopvolging:</strong> overzichtsbeelden van de voortgang van projecten.</li>
+              <li><strong>Bedrijven:</strong> sfeerbeelden en korte promotionele video's.</li>
+            </ul>
+          </article>
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">🛠️</div>
+            <h3>Klusjes- & onderhoudsdienst</h3>
+            <p>Voor de kleinere werken en praktische klussen waarvoor je graag één betrouwbaar aanspreekpunt hebt.</p>
+            <ul class="checklist">
+              <li>Kleine herstellingen en algemene klusjes.</li>
+              <li>Montage en demontage van meubels en onderdelen.</li>
+              <li>Kleine onderhouds- en opfriswerken.</li>
+              <li>Hulp bij praktische taken in en rond de woning.</li>
+            </ul>
+            <p class="notice">De uitvoerbaarheid van elke opdracht wordt vooraf samen besproken.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="soft" id="tarieven">
+      <div class="wrap">
+        <div class="section-head"><span class="kicker">Duidelijk en op maat</span><h2>Tarieven & offertes</h2><p>Elke opdracht is anders. Daarom bespreek ik graag vooraf wat je precies nodig hebt en bezorg ik je een vrijblijvende prijsopgave.</p></div>
+        <div class="price-grid">
+          <article class="price-card"><span class="tag">Drone</span><h3>Basis luchtbeelden</h3><div class="price">Op aanvraag</div><div class="price-note">Prijs volgens locatie en opdracht</div><ul><li>Luchtfoto's van je eigendom of terrein</li><li>Bespreking van gewenste beelden</li><li>Levering digitaal</li></ul><a class="btn btn-primary" href="#contact" data-service="Luchtfotografie">Vraag prijs aan</a></article>
+          <article class="price-card featured"><span class="tag">Populaire aanvraag</span><h3>Drone-inspectie</h3><div class="price">Op aanvraag</div><div class="price-note">Prijs volgens omvang en bereikbaarheid</div><ul><li>Visuele controle vanop afstand</li><li>Foto's van afgesproken zones</li><li>Digitale oplevering</li></ul><a class="btn btn-primary" href="#contact" data-service="Drone-inspectie">Vraag prijs aan</a></article>
+          <article class="price-card"><span class="tag">Klusjes</span><h3>Klus- & onderhoudswerk</h3><div class="price">Op aanvraag</div><div class="price-note">Volgens werk, materiaal en tijd</div><ul><li>Bespreking van de uit te voeren klus</li><li>Prijsafspraak vooraf</li><li>Praktische service op maat</li></ul><a class="btn btn-primary" href="#contact" data-service="Klusjes- en onderhoudswerk">Vraag prijs aan</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="over">
+      <div class="wrap about-grid">
+        <div class="about-visual" role="img" aria-label="Landschap gezien vanuit de lucht"></div>
+        <div class="about-copy"><span class="kicker">Wie zit er achter JSN Services?</span><h2>Hallo, ik ben Jason.</h2>
+          <p>Met JSN Services wil ik particulieren en bedrijven in Oudenaarde en de Vlaamse Ardennen helpen met praktische oplossingen en kwalitatieve luchtbeelden.</p>
+          <p>Je hebt rechtstreeks contact met mij: van de eerste vraag tot de uitvoering. We bekijken samen wat nodig is, spreken duidelijk af en kiezen een aanpak die bij jouw opdracht past.</p>
+          <div class="about-points"><div class="point">Persoonlijk contact<small>Rechtstreeks met Jason</small></div><div class="point">Lokaal actief<small>Oudenaarde en omgeving</small></div><div class="point">Duidelijke afspraken<small>Offerte vooraf</small></div><div class="point">Op maat<small>Elke opdracht besproken</small></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="soft" id="realisaties">
+      <div class="wrap"><div class="section-head"><span class="kicker">Een indruk van de mogelijkheden</span><h2>Vanuit een ander perspectief</h2><p>Vervang deze voorbeeldfoto's later door je eigen dronebeelden en realisaties.</p></div>
+        <div class="gallery-grid">
+          <div class="gallery-tile"><img src="https://images.unsplash.com/photo-1506947411487-a56738267384?auto=format&fit=crop&w=900&q=80" alt="Drone in de lucht" loading="lazy"><span>Dronefotografie</span></div>
+          <div class="gallery-tile"><img src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=900&q=80" alt="Architectuur en gebouwen" loading="lazy"><span>Vastgoed & gebouwen</span></div>
+          <div class="gallery-tile"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80" alt="Werf en bouwwerken" loading="lazy"><span>Werfopvolging</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <div class="section-head"><span class="kicker">Neem vrijblijvend contact op</span><h2>Vertel me wat je nodig hebt</h2><p>Stuur je vraag door. Ik bekijk graag samen met jou wat mogelijk is.</p></div>
+        <div class="contact-grid">
+          <div class="contact-panel">
+            <h3>Vraag een offerte aan</h3>
+            <form id="quoteForm">
+              <label for="name">Naam</label><input id="name" name="name" autocomplete="name" required placeholder="Je naam">
+              <label for="email">E-mailadres</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="naam@voorbeeld.be">
+              <label for="service">Waarvoor zoek je hulp?</label><select id="service" name="service" required><option value="">Kies een dienst</option><option>Luchtfotografie</option><option>Drone-inspectie</option><option>Vastgoedbeelden</option><option>Werfopvolging</option><option>Klusjes- en onderhoudswerk</option><option>Andere vraag</option></select>
+              <label for="message">Je bericht</label><textarea id="message" name="message" required placeholder="Omschrijf kort je opdracht, locatie en eventuele timing..."></textarea>
+              <button class="btn btn-primary" type="submit">Verstuur aanvraag →</button>
+              <p class="form-note">Na verzenden opent je e-mailprogramma met je aanvraag klaar om te versturen.</p>
+            </form>
+          </div>
+          <div class="contact-info">
+            <h3>Rechtstreeks contact</h3>
+            <p>Een korte vraag of liever eerst even overleggen? Neem gerust contact op.</p>
+            <div class="info-item"><span class="info-icon">📍</span><div><strong>Werkgebied</strong><br>Oudenaarde en de Vlaamse Ardennen</div></div>
+            <div class="info-item"><span class="info-icon">✉️</span><div><strong>E-mail</strong><br><a href="mailto:jason.ruyssinck@gmail.com">jason.ruyssinck@gmail.com</a></div></div>
+            <div class="info-item"><span class="info-icon">☎️</span><div><strong>Telefoon</strong><br><a href="tel:+32491763389">+32 491 76 33 89</a></div></div>
+            <p class="notice">Dronevluchten worden steeds uitgevoerd binnen de toepasselijke regelgeving en na controle van de lokale vluchtvoorwaarden. Specifieke opdrachten en locaties worden vooraf beoordeeld.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap"><span>© <span id="year"></span> <strong>JSN Services</strong> · Alle rechten voorbehouden</span><span>Oudenaarde · Vlaamse Ardennen</span></div></footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.textContent = open ? '✕' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.textContent = '☰';
+    }));
+    document.querySelectorAll('[data-service]').forEach(link => link.addEventListener('click', () => {
+      document.getElementById('service').value = link.dataset.service;
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    document.getElementById('quoteForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const recipient = 'jason.ruyssinck@gmail.com';
+      if (!recipient || recipient.includes('VUL-HIER')) {
+        alert('De website is klaar om te testen. Vul eerst je eigen e-mailadres in op de aangeduide plaats in de HTML-code.');
+        return;
+      }
+      const data = new FormData(event.currentTarget);
+      const subject = encodeURIComponent('Offerteaanvraag via JSN Services - ' + data.get('service'));
+      const body = encodeURIComponent(
+        'Naam: ' + data.get('name') + '\nE-mail: ' + data.get('email') +
+        '\nDienst: ' + data.get('service') + '\n\nBericht:\n' + data.get('message')
+      );
+      window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+</html>
