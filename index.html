@@ -5,78 +5,53 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JSN Services | Luchtfotografie & Klusjesdienst Oudenaarde</title>
   <style>
-    :root {
-      --navy: #0b2239;
-      --blue: #0088ff;
-      --blue-dark: #0066cc;
-      --blue-soft: #eff6ff;
-      --bg-light: #f8fafc;
-      --text: #334155;
-      --border: #e2e8f0;
-    }
+    :root { --navy: #0b2239; --blue: #0088ff; --blue-dark: #0066cc; --blue-soft: #eff6ff; --bg: #f8fafc; --text: #334155; --border: #e2e8f0; }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
     html { scroll-behavior: smooth; }
-    body { color: var(--text); line-height: 1.6; background: #ffffff; }
-
-    header { background: #ffffff; padding: 0.7rem 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--border); box-shadow: 0 2px 12px rgba(11, 34, 57, 0.05); }
-    .nav-logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; }
-    .nav-logo img { height: 54px; width: auto; }
-    nav a { color: var(--navy); text-decoration: none; margin-left: 1.6rem; font-weight: 600; font-size: 0.95rem; transition: 0.2s; }
-    nav a:hover { color: var(--blue); }
-
-    .hero { background: linear-gradient(rgba(255, 255, 255, 0.85), rgba(248, 250, 252, 0.90)), url('Header1.png') center/cover; text-align: center; padding: 4.5rem 5% 5rem; border-bottom: 1px solid var(--border); }
-    .hero-logo-box { background: #ffffff; display: inline-block; padding: 1.2rem 2rem; border-radius: 16px; box-shadow: 0 10px 30px rgba(11, 34, 57, 0.08); border: 1px solid var(--border); margin-bottom: 1.8rem; }
-    .hero-logo-box img { max-width: 240px; width: 100%; height: auto; display: block; }
-    .hero-badge { display: inline-block; background: var(--blue-soft); color: var(--blue-dark); padding: 0.35rem 1rem; border-radius: 20px; font-weight: 700; font-size: 0.85rem; margin-bottom: 1rem; }
-    .hero h1 { font-size: 2.3rem; color: var(--navy); margin-bottom: 1rem; line-height: 1.2; max-width: 760px; margin-left: auto; margin-right: auto; }
-    .hero p { font-size: 1.1rem; max-width: 660px; margin: 0 auto 2rem; color: #475569; }
-    .btn { display: inline-block; background: var(--blue); color: #ffffff; padding: 0.9rem 2rem; border-radius: 8px; font-weight: 700; text-decoration: none; box-shadow: 0 4px 14px rgba(0, 136, 255, 0.3); transition: 0.2s; }
-    .btn:hover { background: var(--blue-dark); transform: translateY(-2px); }
-
-    section { padding: 4.5rem 5%; max-width: 1100px; margin: auto; }
-    h2 { text-align: center; font-size: 2rem; color: var(--navy); margin-bottom: 0.4rem; }
-    .accent-bar { width: 55px; height: 4px; background: var(--blue); margin: 0 auto 1rem; border-radius: 2px; }
-    .subtitle { text-align: center; color: #64748b; margin-bottom: 3rem; font-size: 1.05rem; }
-
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
-
-    .card { background: #ffffff; border: 1px solid var(--border); border-top: 4px solid var(--blue); border-radius: 12px; padding: 2rem; box-shadow: 0 4px 18px rgba(11, 34, 57, 0.04); }
-    .card h3 { color: var(--navy); margin-bottom: 1.1rem; font-size: 1.35rem; }
+    body { color: var(--text); line-height: 1.6; background: #fff; }
+    header { background: #fff; padding: 0.7rem 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--border); box-shadow: 0 2px 10px rgba(0,0,0,0.04); }
+    .nav-logo img { height: 52px; width: auto; }
+    nav a { color: var(--navy); text-decoration: none; margin-left: 1.5rem; font-weight: 600; font-size: 0.95rem; }
+    .hero { background: linear-gradient(rgba(255,255,255,0.86), rgba(248,250,252,0.92)), url('Header1.png') center/cover; text-align: center; padding: 4rem 5% 4.5rem; border-bottom: 1px solid var(--border); }
+    .hero-logo { background: #fff; display: inline-block; padding: 1rem 1.8rem; border-radius: 14px; box-shadow: 0 8px 25px rgba(0,0,0,0.07); border: 1px solid var(--border); margin-bottom: 1.5rem; }
+    .hero-logo img { max-width: 230px; width: 100%; height: auto; display: block; }
+    .hero-badge { display: inline-block; background: var(--blue-soft); color: var(--blue-dark); padding: 0.3rem 1rem; border-radius: 20px; font-weight: 700; font-size: 0.85rem; margin-bottom: 1rem; }
+    .hero h1 { font-size: 2.2rem; color: var(--navy); margin-bottom: 0.8rem; line-height: 1.2; }
+    .hero p { font-size: 1.05rem; max-width: 650px; margin: 0 auto 1.8rem; color: #475569; }
+    .btn { display: inline-block; background: var(--blue); color: #fff; padding: 0.85rem 1.8rem; border-radius: 8px; font-weight: 700; text-decoration: none; }
+    section { padding: 4rem 5%; max-width: 1100px; margin: auto; }
+    h2 { text-align: center; font-size: 1.9rem; color: var(--navy); margin-bottom: 0.4rem; }
+    .bar { width: 50px; height: 4px; background: var(--blue); margin: 0 auto 1rem; border-radius: 2px; }
+    .sub { text-align: center; color: #64748b; margin-bottom: 2.5rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.8rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.5rem; }
+    .card { background: #fff; border: 1px solid var(--border); border-top: 4px solid var(--blue); border-radius: 12px; padding: 1.8rem; box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
+    .card h3 { color: var(--navy); margin-bottom: 1rem; font-size: 1.3rem; }
     .card ul { list-style: none; }
-    .card ul li { margin-bottom: 0.7rem; padding-left: 1.5rem; position: relative; }
-    .card ul li::before { content: "✓"; color: var(--blue); font-weight: 900; position: absolute; left: 0; }
-
-    .gallery-card { background: #ffffff; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 16px rgba(11, 34, 57, 0.05); }
-    .gallery-card img { width: 100%; height: 240px; object-fit: cover; display: block; transition: 0.3s; }
-    .gallery-card:hover img { transform: scale(1.03); }
-    .gallery-info { padding: 1.1rem; text-align: center; }
-    .gallery-info h4 { color: var(--navy); font-size: 1.05rem; margin-bottom: 0.25rem; }
-    .gallery-info p { color: #64748b; font-size: 0.9rem; }
-
-    .bg-gray { background: var(--bg-light); max-width: 100%; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .price-card { background: #ffffff; border: 2px solid var(--border); border-radius: 12px; padding: 2.2rem 1.8rem; text-align: center; }
-    .price-card.featured { border-color: var(--blue); background: var(--blue-soft); position: relative; }
-    .badge { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: var(--blue); color: #fff; font-size: 0.75rem; font-weight: 800; padding: 0.25rem 0.9rem; border-radius: 20px; text-transform: uppercase; }
-    .price { font-size: 2.3rem; font-weight: 800; color: var(--navy); margin: 1rem 0; }
-    .price span { font-size: 0.95rem; font-weight: 500; color: #64748b; }
-
-    .contact-box { background: linear-gradient(135deg, var(--navy) 0%, #15385c 100%); color: #fff; border-radius: 14px; padding: 3rem 2rem; text-align: center; }
-    .contact-box h2 { color: #fff; }
-    .contact-links { margin-top: 1.8rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
-    .contact-links a { background: #ffffff; color: var(--navy); padding: 0.9rem 1.5rem; border-radius: 8px; text-decoration: none; font-weight: 700; transition: 0.2s; }
-    .contact-links a:hover { background: var(--blue); color: #ffffff; }
-
-    footer { background: #ffffff; color: #64748b; text-align: center; padding: 2rem 5%; font-size: 0.85rem; border-top: 1px solid var(--border); }
-    @media (max-width: 650px) { .hero h1 { font-size: 1.75rem; } nav { display: none; } }
+    .card li { margin-bottom: 0.6rem; padding-left: 1.4rem; position: relative; }
+    .card li::before { content: "✓"; color: var(--blue); font-weight: 900; position: absolute; left: 0; }
+    .gal { background: #fff; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .gal img { width: 100%; height: 230px; object-fit: cover; display: block; }
+    .gal-txt { padding: 1rem; text-align: center; }
+    .gal-txt h4 { color: var(--navy); margin-bottom: 0.2rem; }
+    .gal-txt p { color: #64748b; font-size: 0.9rem; }
+    .bg-gray { background: var(--bg); max-width: 100%; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .price-card { background: #fff; border: 2px solid var(--border); border-radius: 12px; padding: 2rem 1.5rem; text-align: center; }
+    .price-card.top { border-color: var(--blue); background: var(--blue-soft); position: relative; }
+    .badge { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--blue); color: #fff; font-size: 0.75rem; font-weight: 800; padding: 0.2rem 0.8rem; border-radius: 20px; }
+    .price { font-size: 2.2rem; font-weight: 800; color: var(--navy); margin: 0.8rem 0; }
+    .price span { font-size: 0.9rem; font-weight: 500; color: #64748b; }
+    .contact { background: linear-gradient(135deg, var(--navy), #15385c); color: #fff; border-radius: 14px; padding: 2.8rem 1.5rem; text-align: center; }
+    .contact h2 { color: #fff; }
+    .links { margin-top: 1.5rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+    .links a { background: #fff; color: var(--navy); padding: 0.85rem 1.4rem; border-radius: 8px; text-decoration: none; font-weight: 700; }
+    .end { background: #fff; color: #64748b; text-align: center; padding: 1.8rem 5%; font-size: 0.85rem; border-top: 1px solid var(--border); }
+    @media (max-width: 650px) { .hero h1 { font-size: 1.7rem; } nav { display: none; } }
   </style>
 </head>
 <body>
-
   <header>
-    <a href="#" class="nav-logo">
-      <img src="logo.png" alt="JSN Services Logo">
-    </a>
+    <a href="#" class="nav-logo"><img src="logo.png" alt="JSN Services"></a>
     <nav>
       <a href="#diensten">Diensten</a>
       <a href="#realisaties">Realisaties</a>
@@ -86,10 +61,7 @@
   </header>
 
   <div class="hero">
-    <div class="hero-logo-box">
-      <img src="logo.png" alt="JSN Services - Aerial Photography & Handyman">
-    </div>
-    <br>
+    <div class="hero-logo"><img src="logo.png" alt="JSN Services Logo"></div><br>
     <div class="hero-badge">📍 Regio Oudenaarde & Vlaamse Ardennen</div>
     <h1>Luchtfotografie & Klusjesdienst onder één dak</h1>
     <p>Haarscherpe 4K-dronebeelden, veilige dakinspecties en betrouwbaar kluswerk in en rond uw woning of bedrijf. Snel, lokaal en zonder gedoe.</p>
@@ -98,14 +70,14 @@
 
   <section id="diensten">
     <h2>Onze Diensten</h2>
-    <div class="accent-bar"></div>
-    <p class="subtitle">Twee vakgebieden slim gecombineerd voor particulieren, makelaars en bedrijven</p>
+    <div class="bar"></div>
+    <p class="sub">Twee vakgebieden slim gecombineerd voor particulieren, makelaars en bedrijven</p>
     <div class="grid-2">
       <div class="card">
         <h3>🚁 Luchtfotografie & Drone-inspecties</h3>
         <ul>
           <li><strong>Vastgoed & Woningverkoop:</strong> Unieke 4K-luchtbeelden die uw pand extra doen opvallen.</li>
-          <li><strong>Dakinspecties & Zonnepanelen:</strong> Snel en veilig zicht op schade of mos zonder dure stellingen.</li>
+          <li><strong>Dakinspecties & Zonnepanelen:</strong> Snel zicht op schade of mos zonder dure stellingen.</li>
           <li><strong>Werfopvolging & Bedrijven:</strong> Overzichtelijke luchtfoto's en promovideo's van uw projecten.</li>
           <li><strong>Wettelijk & Verzekerd:</strong> Geregistreerd DGLV drone-exploitant met commerciële BA-verzekering.</li>
         </ul>
@@ -124,29 +96,20 @@
 
   <section id="realisaties">
     <h2>Recente Luchtbeelden</h2>
-    <div class="accent-bar"></div>
-    <p class="subtitle">Enkele voorbeelden van opnames in de regio Oudenaarde & Vlaamse Ardennen</p>
+    <div class="bar"></div>
+    <p class="sub">Enkele voorbeelden van opnames in de regio Oudenaarde & Vlaamse Ardennen</p>
     <div class="grid-3">
-      <div class="gallery-card">
-        <img src="photo1.png" alt="Vastgoed en dakinspectie vanuit de lucht">
-        <div class="gallery-info">
-          <h4>Vastgoed & Dakinspectie</h4>
-          <p>Haarscherp detailbeeld van gevels en dakbedekking</p>
-        </div>
+      <div class="gal">
+        <img src="photo1.png" alt="Vastgoed en dakinspectie">
+        <div class="gal-txt"><h4>Vastgoed & Dakinspectie</h4><p>Haarscherp detailbeeld van gevels en dakbedekking</p></div>
       </div>
-      <div class="gallery-card">
-        <img src="photo2.png" alt="Overzichtsfoto dorpskern">
-        <div class="gallery-info">
-          <h4>Omgeving & Ligging</h4>
-          <p>Perfect om de bereikbaarheid en buurt in beeld te brengen</p>
-        </div>
+      <div class="gal">
+        <img src="photo2.png" alt="Omgeving en ligging">
+        <div class="gal-txt"><h4>Omgeving & Ligging</h4><p>Perfect om de bereikbaarheid en buurt in beeld te brengen</p></div>
       </div>
-      <div class="gallery-card">
+      <div class="gal">
         <img src="Header1.png" alt="Landschap Vlaamse Ardennen">
-        <div class="gallery-info">
-          <h4>Landschap & Perceeloverzicht</h4>
-          <p>Ideaal voor landelijke eigendommen en bouwgronden</p>
-        </div>
+        <div class="gal-txt"><h4>Landschap & Perceeloverzicht</h4><p>Ideaal voor landelijke eigendommen en bouwgronden</p></div>
       </div>
     </div>
   </section>
@@ -154,11 +117,11 @@
   <section id="tarieven" class="bg-gray">
     <div style="max-width: 1100px; margin: auto;">
       <h2>Richtprijzen</h2>
-      <div class="accent-bar"></div>
-      <p class="subtitle">Scherpe opstarttarieven zonder verrassingen (vrijgesteld van btw)</p>
+      <div class="bar"></div>
+      <p class="sub">Scherpe opstarttarieven zonder verrassingen (vrijgesteld van btw)</p>
       <div class="grid-3">
-        <div class="price-card featured">
-          <div class="badge">Scherp instaptarief</div>
+        <div class="price-card top">
+          <div class="badge">INSTAPTARIEF</div>
           <h3>Drone Basis</h3>
           <div class="price">€ 75 <span>/ opdracht</span></div>
           <p>Tot 30 min. vliegtijd op locatie<br>8 tot 10 bewerkte HR-luchtfoto's<br>Oplevering binnen 48 uur<br>Ideaal voor vastgoed & dakinspectie</p>
@@ -169,3 +132,28 @@
           <p>Tot 1 uur op locatie<br>15 bewerkte HR-luchtfoto's<br>Gemonteerde 4K-video (60 sec.)<br>Ideaal voor bedrijven & projecten</p>
         </div>
         <div class="price-card">
+          <h3>Klusjesdienst</h3>
+          <div class="price">€ 45 <span>/ uur</span></div>
+          <p>Inclusief eigen standaardgereedschap<br>Eerste 25 km rond Oudenaarde gratis<br>Mogelijkheid tot vaste prijsafspraak<br>Combinatie met drone mogelijk</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact">
+      <h2>Klaar om samen te werken?</h2>
+      <p style="margin-top:0.5rem; color:#cbd5e1;">Bel, mail of stuur gerust een WhatsApp-bericht voor meer info of een vrijblijvende offerte.</p>
+      <div class="links">
+        <a href="tel:+32491763389">📞 Bel: 0491 76 33 89</a>
+        <a href="https://wa.me">💬 Stuur WhatsApp</a>
+        <a href="mailto:info@jsnservices.be">✉️ info@jsnservices.be</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="end">
+    <p>&copy; 2026 JSN Services – Jason | Oudenaarde & Vlaamse Ardennen | Ondernemingsnummer: BE 0XXX.XXX.XXX | Bijzondere vrijstellingsregeling kleine ondernemingen</p>
+  </div>
+</body>
+</html>
